@@ -71,6 +71,9 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 .resting .bar{max-width:196px}
 @keyframes breathe{0%,100%{box-shadow:0 10px 24px var(--shadow),0 0 0 0 rgba(230,61,120,.30)}55%{box-shadow:0 16px 40px var(--shadow),0 0 0 16px rgba(230,61,120,0)}}
 @media (prefers-reduced-motion:reduce){.resting .play{animation:none}}
+.stanza{font-size:1.08rem;transition:font-size .55s ease,color .55s ease}
+.stanza.active{font-size:1.27rem;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.stanza{transition:none}}
 </style>
 </head>
 <body class="resting">
@@ -169,7 +172,7 @@ var toEl = document.querySelector('.to');
 var dedEl = document.querySelector('.ded');
 var signEl = document.querySelector('.sign');
 var dateEl = document.querySelector('.date');
-var revealing = false, shown = 0, revealDone = false;
+var revealing = false, shown = 0, revealDone = false, activeIdx = -1;
 
 function reveal(el){
   if (!el) return;
@@ -181,6 +184,13 @@ function reveal(el){
   }
 }
 
+function setActive(i){
+  if (activeIdx === i) return;
+  if (activeIdx >= 0 && stanzas[activeIdx]) stanzas[activeIdx].classList.remove('active');
+  activeIdx = i;
+  if (i >= 0 && stanzas[i]) stanzas[i].classList.add('active');
+}
+
 function beginReveal(){
   if (revealing || revealDone || !stanzas.length || !audio.duration) return;
   revealing = true;
@@ -188,6 +198,7 @@ function beginReveal(){
   reveal(toEl);
   reveal(dedEl);
   reveal(stanzas[0]);
+  setActive(0);
 }
 
 function updateReveal(){
@@ -198,17 +209,20 @@ function updateReveal(){
   if (idx > shown) {
     for (var i = shown; i < idx; i++) reveal(stanzas[i]);
     shown = idx;
+    setActive(idx - 1);
     if (shown >= stanzas.length) {
       reveal(signEl);
       reveal(dateEl);
       revealing = false;
       revealDone = true;
+      setActive(-1);
     }
   }
 }
 
 function showEverything(){
   leaveResting();
+  setActive(-1);
   reveal(toEl);
   reveal(dedEl);
   for (var i = 0; i < stanzas.length; i++) reveal(stanzas[i]);
