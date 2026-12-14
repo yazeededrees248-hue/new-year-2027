@@ -47,7 +47,7 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
   .pop{animation:none}
   .card{transition:none}
 }
-.player{margin:22px auto 0;max-width:270px}
+.player{margin:0 auto 24px;max-width:270px}
 .play{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:132px;background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px var(--shadow);transition:transform .18s ease,opacity .18s ease;-webkit-tap-highlight-color:transparent}
 .play:active{transform:scale(.97)}
 .play:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
@@ -67,6 +67,16 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 <main>
 
   <section class="card pop" id="opened">
+    <div class="player loading" id="player">
+      <button class="play" id="playBtn" type="button" aria-label="اسمعيها بصوتي">
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.6v14.8L19 12z" fill="currentColor"/></svg>
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.7v14H7zM13.3 5H17v14h-3.7z" fill="currentColor"/></svg>
+        <span id="playLabel">بيحضّر...</span>
+      </button>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <p class="fallback" id="fallback" hidden><a href="voice.mp3" target="_blank" rel="noopener">لو مش شغال، اسمعيها من اللينك ده</a></p>
+      <audio id="audio" preload="auto" playsinline webkit-playsinline src="voice.mp3"></audio>
+    </div>
     <p class="ded">إلى حبيبتي مع بداية العام الجديد</p>
     <div class="poem">
       <p class="stanza">أتى عامٌ جديدٌ، فاستفاقتْ في القلبِ ألحانُهْ
@@ -104,16 +114,6 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 يا أجملَ من يبتدئُ به العام،
 ويا حكايةً أتمنى أن تظلَّ
 أجملَ ما في كلِّ أعوامي.</p>
-    </div>
-    <div class="player loading" id="player">
-      <button class="play" id="playBtn" type="button" aria-label="اسمعيها بصوتي">
-        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.6v14.8L19 12z" fill="currentColor"/></svg>
-        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.7v14H7zM13.3 5H17v14h-3.7z" fill="currentColor"/></svg>
-        <span id="playLabel">بيحضّر...</span>
-      </button>
-      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
-      <p class="fallback" id="fallback" hidden><a href="voice.mp3" target="_blank" rel="noopener">لو مش شغال، اسمعيها من اللينك ده</a></p>
-      <audio id="audio" preload="auto" playsinline webkit-playsinline src="voice.mp3"></audio>
     </div>
   </section>
 
