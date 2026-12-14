@@ -146,35 +146,54 @@ var playBtn = document.getElementById('playBtn');
 var playLabel = document.getElementById('playLabel');
 var fill = document.getElementById('fill');
 var fallback = document.getElementById('fallback');
-var fails = 0, ready = false, playing = false;
+var fails = 0, ready = false, wantPlay = false, started = false, wd = null;
 
 function label(t){ playLabel.textContent = t; }
-function setPlaying(on){
-  playing = on;
-  if (on) player.classList.add('playing'); else player.classList.remove('playing');
-}
-function setIdle(){ setPlaying(false); label(ready ? 'اسمعيها' : 'بيحضّر...'); }
-function setReady(){
-  ready = true;
-  player.classList.remove('loading');
-  if (!playing) label('اسمعيها');
-}
+function showPlaying(){ player.classList.remove('loading'); player.classList.add('playing'); label('وقفي'); }
+function showLoading(){ player.classList.remove('playing'); label('بيحضّر...'); }
+function showIdle(){ player.classList.remove('playing'); label(ready ? 'اسمعيها' : 'بيحضّر...'); }
 
-audio.addEventListener('loadedmetadata', setReady);
-audio.addEventListener('canplay', setReady);
-audio.addEventListener('canplaythrough', setReady);
-audio.addEventListener('playing', function(){ player.classList.remove('loading'); setPlaying(true); label('وقفي'); });
-audio.addEventListener('pause', function(){ setPlaying(false); if (!audio.ended) label('اسمعيها'); });
-audio.addEventListener('ended', function(){ setPlaying(false); label('اسمعيها'); fill.style.width = '0%'; });
+function onReady(){ ready = true; player.classList.remove('loading'); if (!wantPlay) label('اسمعيها'); }
+
+audio.addEventListener('loadedmetadata', onReady);
+audio.addEventListener('canplay', onReady);
+audio.addEventListener('canplaythrough', onReady);
+audio.addEventListener('playing', function(){ started = true; wantPlay = true; showPlaying(); });
+audio.addEventListener('waiting', function(){ if (wantPlay) showLoading(); });
+audio.addEventListener('stalled', function(){ if (wantPlay) showLoading(); });
+audio.addEventListener('pause', function(){ if (audio.ended) return; wantPlay = false; showIdle(); });
+audio.addEventListener('ended', function(){ wantPlay = false; started = false; showIdle(); fill.style.width = '0%'; });
 audio.addEventListener('timeupdate', function(){
   if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
 });
-audio.addEventListener('error', function(){ player.classList.remove('loading'); setIdle(); });
+audio.addEventListener('error', function(){ wantPlay = false; showIdle(); });
 
-function failed(){
-  fails++;
-  setIdle();
-  if (fails >= 2) fallback.hidden = false;
+function watchdog(){
+  clearTimeout(wd);
+  wd = setTimeout(function(){
+    if (wantPlay && !started) { showLoading(); fallback.hidden = false; }
+  }, 25000);
+}
+
+function playFailed(countFailure){
+  wantPlay = false;
+  if (countFailure) {
+    fails++;
+    showIdle();
+    if (fails >= 2) fallback.hidden = false;
+  } else {
+    showIdle();
+    arm();
+  }
+}
+
+function start(countFailure){
+  wantPlay = true;
+  if (!started) showLoading();
+  var p;
+  try { p = audio.play(); } catch (e) { playFailed(countFailure); return; }
+  if (p && p.then) p.then(function(){ watchdog(); }, function(){ playFailed(countFailure); });
+  else watchdog();
 }
 
 var GESTURES = ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'];
@@ -196,19 +215,8 @@ function disarm(){
   for (var i = 0; i < GESTURES.length; i++) document.removeEventListener(GESTURES[i], onGesture, true);
 }
 
-function start(countFailure){
-  var p;
-  try { p = audio.play(); } catch (e) { if (countFailure) failed(); else arm(); return; }
-  if (p && p.then) {
-    p.then(function(){ setReady(); }, function(){
-      if (countFailure) { failed(); } else { setIdle(); arm(); }
-    });
-  }
-}
-
 playBtn.addEventListener('click', function(){
   if (!audio.paused) { audio.pause(); return; }
-  if (!ready) label('بيحضّر...');
   start(true);
 });
 
@@ -216,7 +224,7 @@ setTimeout(function(){ start(false); }, 250);
 
 setTimeout(function(){
   player.classList.remove('loading');
-  if (!ready) { ready = true; if (!playing) label('اسمعيها'); }
+  if (!ready && !wantPlay) { ready = true; label('اسمعيها'); }
 }, 12000);
 </script>
 </body>
