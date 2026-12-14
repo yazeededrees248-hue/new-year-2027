@@ -38,9 +38,7 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 .counter small{display:block;font-size:.7rem;color:var(--soft);margin-top:3px}
 .ded{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.34rem;line-height:1.9;margin:0 0 20px;color:var(--accent)}
 .poem{font-family:"Aref Ruqaa","Amiri",serif;font-size:1.08rem;line-height:2.15;color:var(--ink)}
-.stanza{margin:0;white-space:pre-line;display:none}
-.stanza.show{display:block;margin:0 0 17px}
-.stanza.leaving{opacity:0;transform:translateY(-8px);transition:opacity .34s ease,transform .34s ease}
+.stanza{margin:0 0 17px;white-space:pre-line}
 .stanza:last-child{margin-bottom:0}
 .pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
@@ -65,7 +63,7 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 .to{margin:0 0 8px;font-size:.9rem;font-weight:500;color:var(--accent)}
 .sign{margin:26px 0 0;font-family:"Aref Ruqaa","Amiri",serif;font-size:1.02rem;line-height:1.6;color:var(--accent)}
 .stanza.hidden,.to.hidden,.ded.hidden,.sign.hidden,.date.hidden{display:none}
-.stanza.fresh,.to.fresh,.ded.fresh,.sign.fresh,.date.fresh{animation:softIn .9s cubic-bezier(.22,.7,.3,1) both}
+.stanza.fresh,.to.fresh,.ded.fresh,.sign.fresh,.date.fresh{animation:softIn .45s cubic-bezier(.22,.7,.3,1) both}
 @keyframes softIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .date{margin:6px 0 0;font-size:.82rem;line-height:1.6;color:var(--soft);opacity:.9}
 .resting .play{min-height:66px;min-width:196px;padding:18px 34px;font-size:1.15rem;animation:breathe 3.6s ease-in-out infinite}
@@ -171,81 +169,55 @@ function setActive(i){
   if (i >= 0 && stanzas[i]) stanzas[i].classList.add('active');
 }
 
-var curIdx = -1, swapTimer = null;
+var TIMES = [2.48,15.56,32.83,44.20,55.03,64.47,68.41,85.04,92.16,100.34,109.34,120.08,123.68,134.25,141.88];
+var curIdx = -1;
 
-function hideEl(el){ if (el){ el.classList.remove('show','fresh','leaving'); el.classList.add('hidden'); } }
-
-function showStanza(i){
-  if (i === curIdx) return;
-  var prev = curIdx >= 0 ? stanzas[curIdx] : null;
-  var next = stanzas[i];
-  if (!next) return;
-  curIdx = i;
-  clearTimeout(swapTimer);
-  for (var q = 0; q < stanzas.length; q++) {
-    if (stanzas[q] !== prev && stanzas[q] !== next && stanzas[q].classList.contains('leaving')) hideEl(stanzas[q]);
-  }
-  var doShow = function(){
-    next.classList.remove('hidden','leaving','fresh');
-    next.classList.add('show');
-    setActive(i);
-    if (!reduce) { void next.offsetWidth; next.classList.add('fresh'); }
-  };
-  if (prev) {
-    prev.classList.remove('active');
-    prev.classList.add('leaving');
-    swapTimer = setTimeout(function(){
-      hideEl(prev);
-      doShow();
-    }, 340);
-  } else {
-    doShow();
-  }
-}
+function hideEl(el){ if (el){ el.classList.remove('fresh'); el.classList.add('hidden'); } }
 
 function resetReveal(){
-  clearTimeout(swapTimer);
   for (var i = 0; i < stanzas.length; i++) hideEl(stanzas[i]);
   hideEl(toEl); hideEl(dedEl); hideEl(signEl); hideEl(dateEl);
-  curIdx = -1; shown = 0; activeIdx = -1;
+  curIdx = -1; activeIdx = -1; shown = 0;
   revealing = false; revealDone = false;
 }
 
 function beginReveal(){
-  if (revealing || revealDone || !stanzas.length || !audio.duration) return;
+  if (revealing || revealDone || !stanzas.length) return;
   revealing = true;
-  shown = 1;
   reveal(toEl);
   reveal(dedEl);
-  showStanza(0);
+  updateReveal();
 }
 
 function endReveal(){
   if (revealDone) return;
-  showStanza(stanzas.length - 1);
+  for (var i = 0; i < stanzas.length; i++) reveal(stanzas[i]);
   reveal(signEl);
   reveal(dateEl);
+  setActive(-1);
   revealing = false;
   revealDone = true;
+  curIdx = stanzas.length - 1;
 }
 
 function updateReveal(){
-  if (!revealing || !audio.duration) return;
-  var slice = audio.duration / stanzas.length;
-  var idx = Math.floor(audio.currentTime / slice);
-  if (idx > stanzas.length - 1) idx = stanzas.length - 1;
-  if (idx < 0) idx = 0;
-  showStanza(idx);
-  if (audio.currentTime >= audio.duration - 0.2) endReveal();
+  if (!revealing || revealDone) return;
+  var t = audio.currentTime, n = 0;
+  for (var i = 0; i < TIMES.length; i++) { if (t >= TIMES[i]) n = i + 1; }
+  if (n > curIdx + 1) {
+    for (var j = curIdx + 1; j < n; j++) reveal(stanzas[j]);
+    curIdx = n - 1;
+    setActive(curIdx);
+  }
+  if (n >= stanzas.length && (audio.ended || (audio.duration && t >= audio.duration - 0.25))) endReveal();
 }
 
 function showEverything(){
   leaveResting();
-  clearTimeout(swapTimer);
   setActive(-1);
   reveal(toEl);
   reveal(dedEl);
-  for (var i = 0; i < stanzas.length; i++) { stanzas[i].classList.remove('leaving'); reveal(stanzas[i]); }
+  for (var i = 0; i < stanzas.length; i++) reveal(stanzas[i]);
   reveal(signEl);
   reveal(dateEl);
   revealing = false;
