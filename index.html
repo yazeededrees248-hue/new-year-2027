@@ -49,28 +49,11 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 }
 </style>
 </head>
-<body>
+<body class="long">
 <div class="hearts" id="hearts" aria-hidden="true"></div>
 <main>
 
-  <section class="card" id="waiting">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3.4" opacity=".55"/>
-      <path d="M32 17v16l11 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M14 1.5l1.7 4L20 7.2l-4.3 1.7L14 12.9l-1.7-4L8 7.2l4.3-1.7z" fill="currentColor" opacity=".9"/>
-    </svg>
-    <h1>فاضل شويّة على سنة جديدة</h1>
-    <p class="sub">في حاجة مستنياكي هنا، بتفتح لوحدها مع أول دقيقة في ٢٠٢٧</p>
-    <div class="counter" id="counter" aria-live="off">
-      <div><b id="cd">--</b><small>يوم</small></div>
-      <div><b id="ch">--</b><small>ساعة</small></div>
-      <div><b id="cm">--</b><small>دقيقة</small></div>
-      <div><b id="cs">--</b><small>ثانية</small></div>
-    </div>
-    <p class="hint">مش محتاجة تعملي حاجة، سيبها وهتلاقيها فتحت</p>
-  </section>
-
-  <section class="card" id="opened" style="display:none">
+  <section class="card pop" id="opened">
     <p class="ded">إلى حبيبتي مع بداية العام الجديد</p>
     <div class="poem">
       <p class="stanza">أتى عامٌ جديدٌ، فاستفاقتْ في القلبِ ألحانُهْ
@@ -114,8 +97,6 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 </main>
 
 <script>
-var TARGET = Date.UTC(2026, 11, 31, 22, 0, 0);
-var skew = null, syncDone = false, opened = false;
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var heartsEl = document.getElementById('hearts');
@@ -132,107 +113,9 @@ function addHeart(burst){
   if (burst) setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 10000);
 }
 for (var i = 0; i < 22; i++) addHeart(false);
-
-function serverNow(){ return Date.now() + (skew || 0); }
-
-function takeTime(ms){
-  if (!ms || !isFinite(ms) || ms < 1600000000000) return false;
-  skew = ms - Date.now();
-  return true;
+if (!reduce) {
+  for (var k = 0; k < 18; k++) setTimeout(function(){ addHeart(true); }, 300 + k * 110);
 }
-
-function withTimeout(p, ms){
-  return new Promise(function(resolve, reject){
-    var t = setTimeout(function(){ reject(new Error('timeout')); }, ms);
-    p.then(function(v){ clearTimeout(t); resolve(v); }, function(e){ clearTimeout(t); reject(e); });
-  });
-}
-
-function headerTime(url){
-  return fetch(url, {method: 'HEAD', cache: 'no-store', mode: 'cors'}).then(function(r){
-    var h = r.headers.get('date');
-    var t = h ? Date.parse(h) : NaN;
-    return isNaN(t) ? null : t;
-  });
-}
-
-function syncTime(){
-  if (!window.fetch) { syncDone = true; return; }
-  var tries = [];
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    tries.push(function(){
-      return headerTime(location.href.split('#')[0] + (location.search ? '&' : '?') + 'ts=' + Date.now());
-    });
-  }
-  tries.push(
-    function(){ return headerTime('https://api.github.com/'); },
-    function(){ return headerTime('https://cdn.jsdelivr.net/'); },
-    function(){ return headerTime('https://fonts.googleapis.com/css2?family=Tajawal'); },
-    function(){
-      return fetch('https://worldtimeapi.org/api/timezone/Africa/Cairo', {cache: 'no-store'})
-        .then(function(r){ return r.json(); })
-        .then(function(d){ return d && d.unixtime ? d.unixtime * 1000 : null; });
-    }
-  );
-  var i = 0;
-  function next(){
-    if (i >= tries.length) { syncDone = true; return; }
-    var fn = tries[i++];
-    var p;
-    try { p = fn(); } catch (err) { next(); return; }
-    withTimeout(p, 4000).then(function(ms){
-      if (takeTime(ms)) { syncDone = true; tick(); return; }
-      next();
-    }).catch(function(){ next(); });
-  }
-  next();
-}
-
-function two(n){ return n < 10 ? '0' + n : '' + n; }
-
-function show(sec){
-  var d = Math.floor(sec / 86400);
-  var h = Math.floor(sec % 86400 / 3600);
-  var m = Math.floor(sec % 3600 / 60);
-  var s = sec % 60;
-  document.getElementById('cd').textContent = d;
-  document.getElementById('ch').textContent = two(h);
-  document.getElementById('cm').textContent = two(m);
-  document.getElementById('cs').textContent = two(s);
-}
-
-function unlock(){
-  if (opened) return;
-  opened = true;
-  var w = document.getElementById('waiting');
-  var o = document.getElementById('opened');
-  w.classList.add('out');
-  setTimeout(function(){
-    w.style.display = 'none';
-    o.style.display = 'block';
-    document.body.classList.add('long');
-    o.classList.add('pop');
-    window.scrollTo(0, 0);
-    for (var k = 0; k < 26; k++) setTimeout(function(){ addHeart(true); }, k * 90);
-  }, reduce ? 0 : 500);
-}
-
-function tick(){
-  var left = TARGET - serverNow();
-  if (left <= 0) {
-    if (skew === null && !syncDone) { show(0); return; }
-    show(0);
-    unlock();
-    return;
-  }
-  show(Math.ceil(left / 1000));
-}
-
-tick();
-setInterval(tick, 250);
-syncTime();
-setInterval(function(){ if (!opened) syncTime(); }, 600000);
-document.addEventListener('visibilitychange', function(){ if (!document.hidden && !opened) syncTime(); });
 </script>
 </body>
 </html>
