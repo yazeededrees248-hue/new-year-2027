@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سنة جديدة معاكي ♥</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd6e4">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffd6e4;--bg2:#ffb3cd;--ink:#6b1d3f;--soft:#9c3560;--card:#fff6fa;--accent:#e63d78;--onaccent:#fff;--heart:#ff6f9f;--shadow:rgba(214,60,120,.28);--tile:#ffe3ee;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#8f2a58;--bg2:#6e1b44;--ink:#ffe6f0;--soft:#ffc3d8;--card:#a63468;--accent:#ff9ac0;--onaccent:#5a1232;--heart:#ffb0cb;--shadow:rgba(40,0,20,.4);--tile:#b84277}
+}
+:root[data-theme="dark"]{--bg:#8f2a58;--bg2:#6e1b44;--ink:#ffe6f0;--soft:#ffc3d8;--card:#a63468;--accent:#ff9ac0;--onaccent:#5a1232;--heart:#ffb0cb;--shadow:rgba(40,0,20,.4);--tile:#b84277}
+html{height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg) 0%,var(--bg2) 100%) fixed;background-color:var(--bg);overflow-x:hidden}
+body.long{align-items:flex-start;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.h{position:absolute;bottom:-12%;color:var(--heart);opacity:.0;animation:rise var(--d) linear var(--delay) infinite;line-height:1}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.7}88%{opacity:.55}100%{transform:translateY(-118vh) rotate(10deg);opacity:0}}
+main{position:relative;z-index:1;width:100%;max-width:380px}
+.card{background:var(--card);border-radius:30px;padding:28px 22px 24px;text-align:center;box-shadow:0 18px 50px var(--shadow);transition:transform .5s ease,opacity .5s ease}
+.card.out{transform:scale(.92) translateY(-14px);opacity:0}
+.mark{width:62px;height:62px;margin:0 auto 12px;display:block;color:var(--accent)}
+h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.sub{margin:0 0 18px;color:var(--soft);font-size:1rem;line-height:1.75}
+.hint{margin:14px 0 0;color:var(--soft);font-size:.9rem;line-height:1.75;opacity:.95}
+.counter{display:flex;gap:8px;justify-content:center;direction:ltr;margin:0}
+.counter div{background:var(--tile);border-radius:14px;padding:10px 4px;min-width:58px;flex:1}
+.counter b{display:block;font-size:1.3rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.counter small{display:block;font-size:.7rem;color:var(--soft);margin-top:3px}
+.ded{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.34rem;line-height:1.9;margin:0 0 20px;color:var(--accent)}
+.poem{font-family:"Aref Ruqaa","Amiri",serif;font-size:1.08rem;line-height:2.15;color:var(--ink)}
+.stanza{margin:0 0 17px;white-space:pre-line}
+.stanza:last-child{margin-bottom:0}
+.pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .h{animation:none;opacity:.5;bottom:auto;top:var(--t)}
+  .pop{animation:none}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+
+  <section class="card" id="waiting">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3.4" opacity=".55"/>
+      <path d="M32 17v16l11 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 1.5l1.7 4L20 7.2l-4.3 1.7L14 12.9l-1.7-4L8 7.2l4.3-1.7z" fill="currentColor" opacity=".9"/>
+    </svg>
+    <h1>فاضل شويّة على سنة جديدة</h1>
+    <p class="sub">في حاجة مستنياكي هنا، بتفتح لوحدها مع أول دقيقة في ٢٠٢٧</p>
+    <div class="counter" id="counter" aria-live="off">
+      <div><b id="cd">--</b><small>يوم</small></div>
+      <div><b id="ch">--</b><small>ساعة</small></div>
+      <div><b id="cm">--</b><small>دقيقة</small></div>
+      <div><b id="cs">--</b><small>ثانية</small></div>
+    </div>
+    <p class="hint">مش محتاجة تعملي حاجة، سيبها وهتلاقيها فتحت</p>
+  </section>
+
+  <section class="card" id="opened" style="display:none">
+    <p class="ded">إلى حبيبتي مع بداية العام الجديد</p>
+    <div class="poem">
+      <p class="stanza">أتى عامٌ جديدٌ، فاستفاقتْ في القلبِ ألحانُهْ
+وأشرقتِ الأمنياتُ على الدروبِ، وزانها أمانُهْ
+فقلتُ: لعلَّ أجملَ ما يجيءُ مع الصباحِ
+أن أراكِ بخيرٍ، ويملأَ الفرحُ قلبكِ وابتسامتكِ</p>
+      <p class="stanza">يا أجملَ الحكاياتِ التي مرّتْ على عمري،
+ويا أحنَّ صوتٍ حينَ يهدأُ ضجيجُ العالمِ حولي،
+أحبُّ فيكِ ضحكتكِ حينَ تُزهرُ مثلَ وردةٍ
+بعدَ مطرٍ طالَ انتظاره،
+وأحبُّ فيكِ قلبًا كلما اقتربتُ منه
+شعرتُ أنّ الدنيا ما زالتْ بخير.</p>
+      <p class="stanza">في أولِ أيامِ السنة،
+لا أطلبُ من الوقتِ معجزةً،
+ولا أريدُ من الأيامِ وعدًا لا يتغيّر؛
+يكفيني أن تحملَ لكِ هذا العامَ
+أسبابًا كثيرةً للضحك،
+وأحلامًا تجدُ طريقها إليكِ،
+وأشخاصًا يعرفونَ قيمتَكِ،
+ولحظاتٍ صغيرةً تبقى في ذاكرتكِ طويلًا.</p>
+      <p class="stanza">أتمنى أن يكونَ عامُكِ خفيفًا على قلبكِ،
+واسعًا لأحلامكِ،
+قريبًا ممّا تتمنّين،
+بعيدًا عن كلِّ ما يحزنكِ أو يطفئُ نوركِ.</p>
+      <p class="stanza">وإن تعبتِ يومًا، أتمنى أن تجدي حولكِ
+يدًا حنونةً، وكلمةً صادقةً،
+ومكانًا آمنًا تعودُ فيه روحُكِ إلى هدوئها.</p>
+      <p class="stanza">كلُّ عامٍ وأنتِ بخيرٍ يا أجملَ أمنياتي،
+وكلُّ عامٍ وأنتِ أقربُ إلى الفرحِ الذي تستحقّين.</p>
+      <p class="stanza">ليكن هذا العامُ صفحةً جديدةً تليقُ بكِ،
+مليئةً بالنجاحاتِ والضحكاتِ واللحظاتِ الجميلة،
+ولتبقَ ابتسامتُكِ نورًا لا يغيب،
+وقلبُكِ عامرًا بالحبِّ والطمأنينة.</p>
+      <p class="stanza">سنةٌ جديدةٌ سعيدةٌ عليكِ،
+يا أجملَ من يبتدئُ به العام،
+ويا حكايةً أتمنى أن تظلَّ
+أجملَ ما في كلِّ أعوامي.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+var TARGET = Date.UTC(2026, 11, 31, 22, 0, 0);
+var skew = null, syncDone = false, opened = false;
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var heartsEl = document.getElementById('hearts');
+function addHeart(burst){
+  var s = document.createElement('span');
+  s.className = 'h';
+  s.textContent = '\u2665';
+  s.style.left = (Math.random() * 96) + '%';
+  s.style.fontSize = (14 + Math.random() * 30) + 'px';
+  s.style.setProperty('--d', (burst ? 5 + Math.random() * 4 : 9 + Math.random() * 9) + 's');
+  s.style.setProperty('--delay', (burst ? Math.random() * 1.2 : -Math.random() * 14) + 's');
+  s.style.setProperty('--t', (Math.random() * 90) + '%');
+  heartsEl.appendChild(s);
+  if (burst) setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 10000);
+}
+for (var i = 0; i < 22; i++) addHeart(false);
+
+function serverNow(){ return Date.now() + (skew || 0); }
+
+function takeTime(ms){
+  if (!ms || !isFinite(ms) || ms < 1600000000000) return false;
+  skew = ms - Date.now();
+  return true;
+}
+
+function withTimeout(p, ms){
+  return new Promise(function(resolve, reject){
+    var t = setTimeout(function(){ reject(new Error('timeout')); }, ms);
+    p.then(function(v){ clearTimeout(t); resolve(v); }, function(e){ clearTimeout(t); reject(e); });
+  });
+}
+
+function headerTime(url){
+  return fetch(url, {method: 'HEAD', cache: 'no-store', mode: 'cors'}).then(function(r){
+    var h = r.headers.get('date');
+    var t = h ? Date.parse(h) : NaN;
+    return isNaN(t) ? null : t;
+  });
+}
+
+function syncTime(){
+  if (!window.fetch) { syncDone = true; return; }
+  var tries = [];
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    tries.push(function(){
+      return headerTime(location.href.split('#')[0] + (location.search ? '&' : '?') + 'ts=' + Date.now());
+    });
+  }
+  tries.push(
+    function(){ return headerTime('https://api.github.com/'); },
+    function(){ return headerTime('https://cdn.jsdelivr.net/'); },
+    function(){ return headerTime('https://fonts.googleapis.com/css2?family=Tajawal'); },
+    function(){
+      return fetch('https://worldtimeapi.org/api/timezone/Africa/Cairo', {cache: 'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ return d && d.unixtime ? d.unixtime * 1000 : null; });
+    }
+  );
+  var i = 0;
+  function next(){
+    if (i >= tries.length) { syncDone = true; return; }
+    var fn = tries[i++];
+    var p;
+    try { p = fn(); } catch (err) { next(); return; }
+    withTimeout(p, 4000).then(function(ms){
+      if (takeTime(ms)) { syncDone = true; tick(); return; }
+      next();
+    }).catch(function(){ next(); });
+  }
+  next();
+}
+
+function two(n){ return n < 10 ? '0' + n : '' + n; }
+
+function show(sec){
+  var d = Math.floor(sec / 86400);
+  var h = Math.floor(sec % 86400 / 3600);
+  var m = Math.floor(sec % 3600 / 60);
+  var s = sec % 60;
+  document.getElementById('cd').textContent = d;
+  document.getElementById('ch').textContent = two(h);
+  document.getElementById('cm').textContent = two(m);
+  document.getElementById('cs').textContent = two(s);
+}
+
+function unlock(){
+  if (opened) return;
+  opened = true;
+  var w = document.getElementById('waiting');
+  var o = document.getElementById('opened');
+  w.classList.add('out');
+  setTimeout(function(){
+    w.style.display = 'none';
+    o.style.display = 'block';
+    document.body.classList.add('long');
+    o.classList.add('pop');
+    window.scrollTo(0, 0);
+    for (var k = 0; k < 26; k++) setTimeout(function(){ addHeart(true); }, k * 90);
+  }, reduce ? 0 : 500);
+}
+
+function tick(){
+  var left = TARGET - serverNow();
+  if (left <= 0) {
+    if (skew === null && !syncDone) { show(0); return; }
+    show(0);
+    unlock();
+    return;
+  }
+  show(Math.ceil(left / 1000));
+}
+
+tick();
+setInterval(tick, 250);
+syncTime();
+setInterval(function(){ if (!opened) syncTime(); }, 600000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && !opened) syncTime(); });
+</script>
+</body>
+</html>
