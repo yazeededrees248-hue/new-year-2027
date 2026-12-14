@@ -63,7 +63,7 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 .to{margin:0 0 8px;font-size:.9rem;font-weight:500;color:var(--accent)}
 .sign{margin:26px 0 0;font-family:"Aref Ruqaa","Amiri",serif;font-size:1.02rem;line-height:1.6;color:var(--accent)}
 .stanza.hidden,.to.hidden,.ded.hidden,.sign.hidden,.date.hidden{display:none}
-.stanza.fresh,.to.fresh,.ded.fresh,.sign.fresh,.date.fresh{animation:softIn .45s cubic-bezier(.22,.7,.3,1) both}
+.stanza.fresh,.to.fresh,.ded.fresh,.sign.fresh,.date.fresh{animation:softIn .2s ease both}
 @keyframes softIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .date{margin:6px 0 0;font-size:.82rem;line-height:1.6;color:var(--soft);opacity:.9}
 .resting .play{min-height:66px;min-width:196px;padding:18px 34px;font-size:1.15rem;animation:breathe 3.6s ease-in-out infinite}
@@ -169,7 +169,7 @@ function setActive(i){
   if (i >= 0 && stanzas[i]) stanzas[i].classList.add('active');
 }
 
-var TIMES = [2.48,15.56,32.83,44.20,55.03,64.47,68.41,85.04,92.16,100.34,109.34,120.08,123.68,134.25,141.88];
+var TIMES = [0.50,13.06,30.33,41.70,52.53,61.97,65.91,82.54,89.66,97.84,106.84,117.58,121.18,131.75,139.38];
 var curIdx = -1;
 
 function hideEl(el){ if (el){ el.classList.remove('fresh'); el.classList.add('hidden'); } }
@@ -205,9 +205,13 @@ function updateReveal(){
   var t = audio.currentTime, n = 0;
   for (var i = 0; i < TIMES.length; i++) { if (t >= TIMES[i]) n = i + 1; }
   if (n > curIdx + 1) {
-    for (var j = curIdx + 1; j < n; j++) reveal(stanzas[j]);
+    if (activeIdx >= 0 && stanzas[activeIdx]) stanzas[activeIdx].classList.remove('active');
+    for (var j = curIdx + 1; j < n; j++) {
+      stanzas[j].classList.add('active');
+      reveal(stanzas[j]);
+    }
     curIdx = n - 1;
-    setActive(curIdx);
+    activeIdx = curIdx;
   }
   if (n >= stanzas.length && (audio.ended || (audio.duration && t >= audio.duration - 0.25))) endReveal();
 }
