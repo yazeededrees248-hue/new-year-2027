@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سنة جديدة معاكي ♥</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd6e4">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffd6e4;--bg2:#ffb3cd;--ink:#6b1d3f;--soft:#9c3560;--card:#fff6fa;--accent:#e63d78;--onaccent:#fff;--heart:#ff6f9f;--shadow:rgba(214,60,120,.28);--tile:#ffe3ee;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#8f2a58;--bg2:#6e1b44;--ink:#ffe6f0;--soft:#ffc3d8;--card:#a63468;--accent:#ff9ac0;--onaccent:#5a1232;--heart:#ffb0cb;--shadow:rgba(40,0,20,.4);--tile:#b84277}
+}
+:root[data-theme="dark"]{--bg:#8f2a58;--bg2:#6e1b44;--ink:#ffe6f0;--soft:#ffc3d8;--card:#a63468;--accent:#ff9ac0;--onaccent:#5a1232;--heart:#ffb0cb;--shadow:rgba(40,0,20,.4);--tile:#b84277}
+html{height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg) 0%,var(--bg2) 100%) fixed;background-color:var(--bg);overflow-x:hidden}
+body.long{align-items:flex-start;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.h{position:absolute;bottom:-12%;color:var(--heart);opacity:.0;animation:rise var(--d) linear var(--delay) infinite;line-height:1}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.7}88%{opacity:.55}100%{transform:translateY(-118vh) rotate(10deg);opacity:0}}
+main{position:relative;z-index:1;width:100%;max-width:380px}
+.card{background:var(--card);border-radius:30px;padding:28px 22px 24px;text-align:center;box-shadow:0 18px 50px var(--shadow);transition:transform .5s ease,opacity .5s ease}
+.card.out{transform:scale(.92) translateY(-14px);opacity:0}
+.mark{width:62px;height:62px;margin:0 auto 12px;display:block;color:var(--accent)}
+h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.sub{margin:0 0 18px;color:var(--soft);font-size:1rem;line-height:1.75}
+.hint{margin:14px 0 0;color:var(--soft);font-size:.9rem;line-height:1.75;opacity:.95}
+.counter{display:flex;gap:8px;justify-content:center;direction:ltr;margin:0}
+.counter div{background:var(--tile);border-radius:14px;padding:10px 4px;min-width:58px;flex:1}
+.counter b{display:block;font-size:1.3rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.counter small{display:block;font-size:.7rem;color:var(--soft);margin-top:3px}
+.ded{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.34rem;line-height:1.9;margin:0 0 20px;color:var(--accent)}
+.poem{font-family:"Aref Ruqaa","Amiri",serif;font-size:1.08rem;line-height:2.15;color:var(--ink)}
+.stanza{margin:0 0 17px;white-space:pre-line}
+.stanza:last-child{margin-bottom:0}
+.pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .h{animation:none;opacity:.5;bottom:auto;top:var(--t)}
+  .pop{animation:none}
+  .card{transition:none}
+}
+.player{margin:0 auto 24px;max-width:270px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:132px;background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px var(--shadow);transition:transform .18s ease,opacity .18s ease;-webkit-tap-highlight-color:transparent}
+.play:active{transform:scale(.97)}
+.play:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.play .ico{width:16px;height:16px;display:block;flex:none}
+.play .ico-pause{display:none}
+.player.playing .ico-play{display:none}
+.player.playing .ico-pause{display:block}
+.player.loading .play{opacity:.75}
+.bar{margin:12px auto 0;height:4px;border-radius:99px;background:var(--tile);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+.fallback{margin:12px 0 0;font-size:.86rem;line-height:1.7;color:var(--soft)}
+.fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.to{margin:0 0 8px;font-size:.9rem;font-weight:500;color:var(--accent)}
+.sign{margin:26px 0 0;font-family:"Aref Ruqaa","Amiri",serif;font-size:1.02rem;line-height:1.6;color:var(--accent)}
+.stanza.hidden,.to.hidden,.ded.hidden,.sign.hidden,.date.hidden{display:none}
+.stanza.fresh,.to.fresh,.ded.fresh,.sign.fresh,.date.fresh{animation:softIn .9s cubic-bezier(.22,.7,.3,1) both}
+@keyframes softIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.date{margin:6px 0 0;font-size:.82rem;line-height:1.6;color:var(--soft);opacity:.9}
+.resting .play{min-height:66px;min-width:196px;padding:18px 34px;font-size:1.15rem;animation:breathe 3.6s ease-in-out infinite}
+.resting .play .ico{width:20px;height:20px}
+.resting .bar{max-width:196px}
+@keyframes breathe{0%,100%{box-shadow:0 10px 24px var(--shadow),0 0 0 0 rgba(230,61,120,.30)}55%{box-shadow:0 16px 40px var(--shadow),0 0 0 16px rgba(230,61,120,0)}}
+@media (prefers-reduced-motion:reduce){.resting .play{animation:none}}
+.stanza{font-size:1.08rem;color:var(--soft);transition:font-size .55s ease,color .55s ease}
+.stanza.active{font-size:1.27rem;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.stanza{transition:none}}
+</style>
+</head>
+<body class="resting">
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+
+  <section class="card pop" id="opened">
+    <div class="player loading" id="player">
+      <button class="play" id="playBtn" type="button" aria-label="ابدأ">
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.6v14.8L19 12z" fill="currentColor"/></svg>
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.7v14H7zM13.3 5H17v14h-3.7z" fill="currentColor"/></svg>
+        <span id="playLabel">ابدأ</span>
+      </button>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <p class="fallback" id="fallback" hidden><a href="voice.mp3" target="_blank" rel="noopener">لو مش شغال، اسمعيها من اللينك ده</a></p>
+      <audio id="audio" preload="auto" playsinline webkit-playsinline src="voice.mp3"></audio>
+    </div>
+    <p class="to hidden">لياسمين</p>
+    <p class="ded hidden">مع أول دقيقة في السنة الجديدة</p>
+    <div class="poem">
+      <p class="stanza hidden">بصي بقا ينور عيني الكلام ده ليكي بمناسبه السنه الجديده 2027، كل سنه وانتي جوه قلبي، كل سنه واحنا مع بعض ينور عيني 😍❤</p>
+      <p class="stanza hidden">كل سنه وانتي منوره حياتي 💙✨ سنه خلصت حلوه وواحشه، الحمدلله خلصت انتهت بكل حاجه ومش هفتكر منها غير شويه تفاصيل 👌 هتبدا سنه جديده بحياه جديده وكل حاجه هتكون حلوه ان شاء الله عشان انتي معايا 💗</p>
+      <p class="stanza hidden">مهما اختلفنا لي سبب او الآخر اكيد ف ايام بينا مبتتنسيش 😉 مش هقولك غير اني بحمد ربنا انه رزقني بيكي ياحته من قلبي 💗</p>
+      <p class="stanza hidden">انتي مثال ل حاجات كتير حلوه في حياتي فالدينا 💙❤ الطيبه والجدعنه والحب والامان والضحك والفرفشه والنكد باردو 😊❤❤</p>
+      <p class="stanza hidden">انتي بنوتي و صحبتي وحبيبتي وسندي وضميري وكل حاجه حصلت جربنا، يخليكي ليا يارب وميحرمنيش منك ابدا يامراتي 💗💙</p>
+      <p class="stanza hidden">عايز اقولك اني ربنا بيحبني عشان انتي معايا 😊❤❤</p>
+      <p class="stanza hidden">كل سنه واحنا مع بعض ع الحلاوه والمره 😊❤❤ انتي احله انسانه في الدنيا ياروحي 💚 انتي حبيبتي 💗 وسبب قوتي في الحياه ❤ الحلوه ❤ الحلوه بزياده عشان انتي 💜 معايا 😊❤💙</p>
+      <p class="stanza hidden">ربنا يخليكي يام قلب ابيض زي ماهوه 😊❤❤</p>
+      <p class="stanza hidden">وعايز اقولك انك حد حلو اوي من بره ومن جوه، خليكي كدا علطول الكائن العسل بزياده 💙😍❤</p>
+      <p class="stanza hidden">انتي حياتي ربنا يديمك نعمه في حياتي ❤ ربنا يحميكي واشوفك بخير دايما 😊❤💙</p>
+      <p class="stanza hidden">وربنا يوفقك ف حياتك يارب ويسعدك ويحققلك كل الي بتتمنيه، وربنا يجعلنا في بيت واحد يارب بحلال 💗💗</p>
+      <p class="stanza hidden">العشق ياعني البت الاجدعه البت الفرفوشه العسل بزياده البت النكددو 😂 يارب اشوفك مراتي 💗 بقي كده واسعد انسانه وبخير دايما يارب 😊💗</p>
+      <p class="stanza hidden">وكل سنه وانتي طيبه بمناسبه السنه الجديده 💙❤❤😊</p>
+      <p class="stanza hidden">كل سنه وانتي فرحانه 😊❤ كل سنه وانتي معايا ❤💙 كل سنه واحنا ومتجمعين ع الخير دايما 💚 ربنا يديم الحب مبنا ياغلي حاجه عندي 💜💜</p>
+      <p class="stanza hidden">كل سنه وانتي الضحكه مرسومه ع وشك وابتحلي اكتر واكتر 😊❤💙 ربنا يفرحك دايما ويبسطك 💚❤</p>
+      <p class="stanza hidden">بصي يابتتي انا كان لازم اكتب مسدج</p>
+    </div>
+    <p class="sign hidden">يزيد</p>
+    <p class="date hidden">١ يناير ٢٠٢٧</p>
+  </section>
+
+</main>
+
+<script>
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var heartsEl = document.getElementById('hearts');
+function addHeart(burst){
+  var s = document.createElement('span');
+  s.className = 'h';
+  s.textContent = '\u2665';
+  s.style.left = (Math.random() * 96) + '%';
+  s.style.fontSize = (14 + Math.random() * 30) + 'px';
+  s.style.setProperty('--d', (burst ? 5 + Math.random() * 4 : 9 + Math.random() * 9) + 's');
+  s.style.setProperty('--delay', (burst ? Math.random() * 1.2 : -Math.random() * 14) + 's');
+  s.style.setProperty('--t', (Math.random() * 90) + '%');
+  heartsEl.appendChild(s);
+  if (burst) setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 10000);
+}
+for (var i = 0; i < 22; i++) addHeart(false);
+if (!reduce) {
+  for (var k = 0; k < 18; k++) setTimeout(function(){ addHeart(true); }, 300 + k * 110);
+}
+
+var audio = document.getElementById('audio');
+var player = document.getElementById('player');
+var playBtn = document.getElementById('playBtn');
+var playLabel = document.getElementById('playLabel');
+var fill = document.getElementById('fill');
+var fallback = document.getElementById('fallback');
+var fails = 0, ready = false, wantPlay = false, started = false, wd = null;
+
+var stanzas = [].slice.call(document.querySelectorAll('.poem .stanza'));
+var toEl = document.querySelector('.to');
+var dedEl = document.querySelector('.ded');
+var signEl = document.querySelector('.sign');
+var dateEl = document.querySelector('.date');
+var revealing = false, shown = 0, revealDone = false, activeIdx = -1;
+
+function reveal(el){
+  if (!el) return;
+  el.classList.remove('hidden');
+  if (!reduce) {
+    el.classList.remove('fresh');
+    void el.offsetWidth;
+    el.classList.add('fresh');
+  }
+}
+
+function setActive(i){
+  if (activeIdx === i) return;
+  if (activeIdx >= 0 && stanzas[activeIdx]) stanzas[activeIdx].classList.remove('active');
+  activeIdx = i;
+  if (i >= 0 && stanzas[i]) stanzas[i].classList.add('active');
+}
+
+function beginReveal(){
+  if (revealing || revealDone || !stanzas.length || !audio.duration) return;
+  revealing = true;
+  shown = 1;
+  reveal(toEl);
+  reveal(dedEl);
+  reveal(stanzas[0]);
+  setActive(0);
+}
+
+function updateReveal(){
+  if (!revealing || !audio.duration) return;
+  var slice = audio.duration / stanzas.length;
+  var idx = Math.floor(audio.currentTime / slice) + 1;
+  if (idx > stanzas.length) idx = stanzas.length;
+  if (idx > shown) {
+    for (var i = shown; i < idx; i++) reveal(stanzas[i]);
+    shown = idx;
+    setActive(idx - 1);
+    if (shown >= stanzas.length) {
+      reveal(signEl);
+      reveal(dateEl);
+      revealing = false;
+      revealDone = true;
+      setActive(-1);
+    }
+  }
+}
+
+function showEverything(){
+  leaveResting();
+  setActive(-1);
+  reveal(toEl);
+  reveal(dedEl);
+  for (var i = 0; i < stanzas.length; i++) reveal(stanzas[i]);
+  reveal(signEl);
+  reveal(dateEl);
+  revealing = false;
+  revealDone = true;
+}
+
+function label(t){ playLabel.textContent = t; }
+function showPlaying(){ player.classList.remove('loading'); player.classList.add('playing'); label('وقفي'); }
+function showLoading(){ player.classList.remove('playing'); label('بيحضّر...'); }
+function showIdle(){ player.classList.remove('playing'); label('ابدأ'); }
+
+function onReady(){ ready = true; player.classList.remove('loading'); if (!wantPlay) label('ابدأ'); }
+
+audio.addEventListener('loadedmetadata', onReady);
+audio.addEventListener('canplay', onReady);
+audio.addEventListener('canplaythrough', onReady);
+audio.addEventListener('playing', function(){ started = true; wantPlay = true; showPlaying(); beginReveal(); });
+audio.addEventListener('waiting', function(){ if (wantPlay) showLoading(); });
+audio.addEventListener('stalled', function(){ if (wantPlay) showLoading(); });
+audio.addEventListener('pause', function(){ if (audio.ended) return; wantPlay = false; showIdle(); });
+audio.addEventListener('ended', function(){ wantPlay = false; started = false; showIdle(); fill.style.width = '0%'; showEverything(); });
+audio.addEventListener('timeupdate', function(){
+  if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  if (started && !revealing && !revealDone && audio.duration) beginReveal();
+  updateReveal();
+});
+audio.addEventListener('error', function(){ wantPlay = false; showIdle(); showEverything(); });
+
+function watchdog(){
+  clearTimeout(wd);
+  wd = setTimeout(function(){
+    if (wantPlay && !started) { showLoading(); fallback.hidden = false; }
+  }, 25000);
+}
+
+function playFailed(){
+  wantPlay = false;
+  fails++;
+  showIdle();
+  showEverything();
+  if (fails >= 2) fallback.hidden = false;
+}
+
+function start(){
+  wantPlay = true;
+  if (!started) showLoading();
+  var p;
+  try { p = audio.play(); } catch (e) { playFailed(); return; }
+  if (p && p.then) p.then(function(){ watchdog(); }, function(){ playFailed(); });
+  else watchdog();
+}
+
+function leaveResting(){
+  if (!document.body.classList.contains('resting')) return;
+  document.body.classList.remove('resting');
+  document.body.classList.add('long');
+  window.scrollTo(0, 0);
+}
+
+playBtn.addEventListener('click', function(){
+  if (!audio.paused) { audio.pause(); return; }
+  leaveResting();
+  start();
+});
+
+setTimeout(function(){
+  player.classList.remove('loading');
+  if (!ready && !wantPlay) { ready = true; label('ابدأ'); }
+}, 12000);
+</script>
+</body>
+</html>
