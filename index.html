@@ -66,9 +66,14 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 .stanza.fresh,.to.fresh,.ded.fresh,.sign.fresh,.date.fresh{animation:softIn .9s cubic-bezier(.22,.7,.3,1) both}
 @keyframes softIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .date{margin:6px 0 0;font-size:.82rem;line-height:1.6;color:var(--soft);opacity:.9}
+.resting .play{min-height:66px;min-width:196px;padding:18px 34px;font-size:1.15rem;animation:breathe 3.6s ease-in-out infinite}
+.resting .play .ico{width:20px;height:20px}
+.resting .bar{max-width:196px}
+@keyframes breathe{0%,100%{box-shadow:0 10px 24px var(--shadow),0 0 0 0 rgba(230,61,120,.30)}55%{box-shadow:0 16px 40px var(--shadow),0 0 0 16px rgba(230,61,120,0)}}
+@media (prefers-reduced-motion:reduce){.resting .play{animation:none}}
 </style>
 </head>
-<body class="long">
+<body class="resting">
 <div class="hearts" id="hearts" aria-hidden="true"></div>
 <main>
 
@@ -203,6 +208,7 @@ function updateReveal(){
 }
 
 function showEverything(){
+  leaveResting();
   reveal(toEl);
   reveal(dedEl);
   for (var i = 0; i < stanzas.length; i++) reveal(stanzas[i]);
@@ -258,8 +264,16 @@ function start(){
   else watchdog();
 }
 
+function leaveResting(){
+  if (!document.body.classList.contains('resting')) return;
+  document.body.classList.remove('resting');
+  document.body.classList.add('long');
+  window.scrollTo(0, 0);
+}
+
 playBtn.addEventListener('click', function(){
   if (!audio.paused) { audio.pause(); return; }
+  leaveResting();
   start();
 });
 
