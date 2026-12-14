@@ -47,16 +47,19 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
   .pop{animation:none}
   .card{transition:none}
 }
-.player{margin:22px auto 0;max-width:260px}
-.play{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px var(--shadow);transition:transform .18s ease,filter .18s ease;-webkit-tap-highlight-color:transparent}
+.player{margin:22px auto 0;max-width:270px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:132px;background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px var(--shadow);transition:transform .18s ease,opacity .18s ease;-webkit-tap-highlight-color:transparent}
 .play:active{transform:scale(.97)}
 .play:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
 .play .ico{width:16px;height:16px;display:block;flex:none}
 .play .ico-pause{display:none}
 .player.playing .ico-play{display:none}
 .player.playing .ico-pause{display:block}
+.player.loading .play{opacity:.75}
 .bar{margin:12px auto 0;height:4px;border-radius:99px;background:var(--tile);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+.fallback{margin:12px 0 0;font-size:.86rem;line-height:1.7;color:var(--soft)}
+.fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body class="long">
@@ -102,14 +105,15 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 ويا حكايةً أتمنى أن تظلَّ
 أجملَ ما في كلِّ أعوامي.</p>
     </div>
-    <div class="player" id="player">
+    <div class="player loading" id="player">
       <button class="play" id="playBtn" type="button" aria-label="اسمعيها بصوتي">
         <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.6v14.8L19 12z" fill="currentColor"/></svg>
         <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.7v14H7zM13.3 5H17v14h-3.7z" fill="currentColor"/></svg>
-        <span id="playLabel">اسمعيها</span>
+        <span id="playLabel">بيحضّر...</span>
       </button>
       <div class="bar" aria-hidden="true"><i id="fill"></i></div>
-      <audio id="audio" preload="metadata" src="voice.mp3"></audio>
+      <p class="fallback" id="fallback" hidden><a href="voice.mp3" target="_blank" rel="noopener">لو مش شغال، اسمعيها من اللينك ده</a></p>
+      <audio id="audio" preload="auto" playsinline webkit-playsinline src="voice.mp3"></audio>
     </div>
   </section>
 
@@ -141,27 +145,50 @@ var player = document.getElementById('player');
 var playBtn = document.getElementById('playBtn');
 var playLabel = document.getElementById('playLabel');
 var fill = document.getElementById('fill');
+var fallback = document.getElementById('fallback');
+var fails = 0, ready = false, playing = false;
 
-function setState(playing){
-  if (playing) { player.classList.add('playing'); playLabel.textContent = 'وقفي'; }
-  else { player.classList.remove('playing'); playLabel.textContent = 'اسمعيها'; }
+function label(t){ playLabel.textContent = t; }
+function setPlaying(on){
+  playing = on;
+  if (on) player.classList.add('playing'); else player.classList.remove('playing');
 }
-function start(){
-  var p = audio.play();
-  if (p && p.catch) p.catch(function(){ setState(false); });
+function setIdle(){ setPlaying(false); label(ready ? 'اسمعيها' : 'بيحضّر...'); }
+function setReady(){
+  ready = true;
+  player.classList.remove('loading');
+  if (!playing) label('اسمعيها');
 }
-playBtn.addEventListener('click', function(){
-  if (audio.paused) start(); else audio.pause();
-});
-audio.addEventListener('play', function(){ setState(true); });
-audio.addEventListener('pause', function(){ setState(false); });
-audio.addEventListener('ended', function(){ setState(false); fill.style.width = '0%'; });
+
+audio.addEventListener('loadedmetadata', setReady);
+audio.addEventListener('canplay', setReady);
+audio.addEventListener('canplaythrough', setReady);
+audio.addEventListener('playing', function(){ player.classList.remove('loading'); setPlaying(true); label('وقفي'); });
+audio.addEventListener('pause', function(){ setPlaying(false); if (!audio.ended) label('اسمعيها'); });
+audio.addEventListener('ended', function(){ setPlaying(false); label('اسمعيها'); fill.style.width = '0%'; });
 audio.addEventListener('timeupdate', function(){
   if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
 });
-document.addEventListener('pointerdown', function(){
-  setTimeout(function(){ if (audio.paused && !audio.ended) start(); }, 0);
-}, {once: true});
+audio.addEventListener('error', function(){ player.classList.remove('loading'); setIdle(); });
+
+function failed(){
+  fails++;
+  setIdle();
+  if (fails >= 2) fallback.hidden = false;
+}
+
+playBtn.addEventListener('click', function(){
+  if (!audio.paused) { audio.pause(); return; }
+  if (!ready) label('بيحضّر...');
+  var p;
+  try { p = audio.play(); } catch (e) { failed(); return; }
+  if (p && p.then) p.then(function(){ setReady(); }, failed);
+});
+
+setTimeout(function(){
+  player.classList.remove('loading');
+  if (!ready) { ready = true; if (!playing) label('اسمعيها'); }
+}, 12000);
 </script>
 </body>
 </html>
