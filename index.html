@@ -232,7 +232,7 @@ function watchdog(){
 
 function playFailed(countFailure){
   wantPlay = false;
-  showEverything();
+  if (started) showEverything();
   if (countFailure) {
     fails++;
     showIdle();
