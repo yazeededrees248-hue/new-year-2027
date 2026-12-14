@@ -62,6 +62,10 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
 .fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .to{margin:0 0 8px;font-size:.9rem;font-weight:500;color:var(--accent)}
 .sign{margin:26px 0 0;font-family:"Aref Ruqaa","Amiri",serif;font-size:1.02rem;line-height:1.6;color:var(--accent)}
+.stanza.hidden,.sign.hidden,.date.hidden{display:none}
+.stanza.fresh{animation:fadeUp .65s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.date{margin:6px 0 0;font-size:.82rem;line-height:1.6;color:var(--soft);opacity:.9}
 </style>
 </head>
 <body class="long">
@@ -121,6 +125,7 @@ h1{font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;font-size:1.95rem;line
       <p class="stanza">كل سنة وإنتي معايا</p>
     </div>
     <p class="sign">يزيد</p>
+    <p class="date">١ يناير ٢٠٢٧</p>
   </section>
 
 </main>
@@ -154,6 +159,49 @@ var fill = document.getElementById('fill');
 var fallback = document.getElementById('fallback');
 var fails = 0, ready = false, wantPlay = false, started = false, wd = null;
 
+var stanzas = [].slice.call(document.querySelectorAll('.poem .stanza'));
+var signEl = document.querySelector('.sign');
+var dateEl = document.querySelector('.date');
+var revealing = false, shown = 0, revealDone = false;
+
+function hideEl(el){ if (el) el.classList.add('hidden'); }
+function showEl(el){ if (el) el.classList.remove('hidden'); }
+
+function beginReveal(){
+  if (revealing || revealDone || !stanzas.length || !audio.duration) return;
+  revealing = true;
+  shown = 1;
+  for (var i = 1; i < stanzas.length; i++) hideEl(stanzas[i]);
+  showEl(stanzas[0]);
+  hideEl(signEl); hideEl(dateEl);
+}
+
+function updateReveal(){
+  if (!revealing || !audio.duration) return;
+  var slice = audio.duration / stanzas.length;
+  var idx = Math.floor(audio.currentTime / slice) + 1;
+  if (idx > stanzas.length) idx = stanzas.length;
+  if (idx > shown) {
+    for (var i = shown; i < idx; i++) {
+      stanzas[i].classList.remove('hidden');
+      if (!reduce) stanzas[i].classList.add('fresh');
+    }
+    shown = idx;
+    if (shown >= stanzas.length) {
+      showEl(signEl); showEl(dateEl);
+      revealing = false;
+      revealDone = true;
+    }
+  }
+}
+
+function showEverything(){
+  for (var i = 0; i < stanzas.length; i++) stanzas[i].classList.remove('hidden');
+  showEl(signEl); showEl(dateEl);
+  revealing = false;
+  revealDone = true;
+}
+
 function label(t){ playLabel.textContent = t; }
 function showPlaying(){ player.classList.remove('loading'); player.classList.add('playing'); label('وقفي'); }
 function showLoading(){ player.classList.remove('playing'); label('بيحضّر...'); }
@@ -164,15 +212,16 @@ function onReady(){ ready = true; player.classList.remove('loading'); if (!wantP
 audio.addEventListener('loadedmetadata', onReady);
 audio.addEventListener('canplay', onReady);
 audio.addEventListener('canplaythrough', onReady);
-audio.addEventListener('playing', function(){ started = true; wantPlay = true; showPlaying(); });
+audio.addEventListener('playing', function(){ started = true; wantPlay = true; showPlaying(); beginReveal(); });
 audio.addEventListener('waiting', function(){ if (wantPlay) showLoading(); });
 audio.addEventListener('stalled', function(){ if (wantPlay) showLoading(); });
 audio.addEventListener('pause', function(){ if (audio.ended) return; wantPlay = false; showIdle(); });
-audio.addEventListener('ended', function(){ wantPlay = false; started = false; showIdle(); fill.style.width = '0%'; });
+audio.addEventListener('ended', function(){ wantPlay = false; started = false; showIdle(); fill.style.width = '0%'; showEverything(); });
 audio.addEventListener('timeupdate', function(){
   if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  updateReveal();
 });
-audio.addEventListener('error', function(){ wantPlay = false; showIdle(); });
+audio.addEventListener('error', function(){ wantPlay = false; showIdle(); showEverything(); });
 
 function watchdog(){
   clearTimeout(wd);
@@ -183,6 +232,7 @@ function watchdog(){
 
 function playFailed(countFailure){
   wantPlay = false;
+  showEverything();
   if (countFailure) {
     fails++;
     showIdle();
