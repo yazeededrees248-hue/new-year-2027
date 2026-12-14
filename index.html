@@ -177,13 +177,42 @@ function failed(){
   if (fails >= 2) fallback.hidden = false;
 }
 
+var GESTURES = ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'];
+var armed = false;
+
+function onGesture(e){
+  disarm();
+  if (e && e.target && player.contains(e.target)) return;
+  setTimeout(function(){ if (audio.paused) start(false); }, 0);
+}
+function arm(){
+  if (armed) return;
+  armed = true;
+  for (var i = 0; i < GESTURES.length; i++) document.addEventListener(GESTURES[i], onGesture, true);
+}
+function disarm(){
+  if (!armed) return;
+  armed = false;
+  for (var i = 0; i < GESTURES.length; i++) document.removeEventListener(GESTURES[i], onGesture, true);
+}
+
+function start(countFailure){
+  var p;
+  try { p = audio.play(); } catch (e) { if (countFailure) failed(); else arm(); return; }
+  if (p && p.then) {
+    p.then(function(){ setReady(); }, function(){
+      if (countFailure) { failed(); } else { setIdle(); arm(); }
+    });
+  }
+}
+
 playBtn.addEventListener('click', function(){
   if (!audio.paused) { audio.pause(); return; }
   if (!ready) label('بيحضّر...');
-  var p;
-  try { p = audio.play(); } catch (e) { failed(); return; }
-  if (p && p.then) p.then(function(){ setReady(); }, failed);
+  start(true);
 });
+
+setTimeout(function(){ start(false); }, 250);
 
 setTimeout(function(){
   player.classList.remove('loading');
